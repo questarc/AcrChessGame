@@ -1,0 +1,82 @@
+:root {
+  --light: #f0d9b5;
+  --dark: #b58863;
+  --bg: #1f2227;
+  --panel: #2a2e35;
+  --text: #e8e8e8;
+  --accent: #6cb26c;
+  --size: min(92vw, 78vh, 640px);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+header { text-align: center; }
+h1 { margin: 12px 0 8px; font-size: 1.6rem; }
+.game { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; padding: 8px 12px 24px; }
+.board-wrap { width: var(--size); }
+.board-frame { position: relative; width: var(--size); height: var(--size); }
+.board {
+  display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr);
+  width: 100%; height: 100%; border-radius: 4px; overflow: hidden; touch-action: none; user-select: none;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .5);
+}
+.sq { position: relative; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.sq.light { background: var(--light); color: var(--dark); }
+.sq.dark { background: var(--dark); color: var(--light); }
+.sq.last { box-shadow: inset 0 0 0 100px rgba(255, 220, 60, .38); }
+.sq.selected { box-shadow: inset 0 0 0 100px rgba(100, 200, 100, .5); }
+.sq.check { background: radial-gradient(circle, #ff3b3b 0%, #e03030 35%, transparent 75%), var(--light); }
+.sq.dark.check { background: radial-gradient(circle, #ff3b3b 0%, #e03030 35%, transparent 75%), var(--dark); }
+.sq.target::after {
+  content: ""; position: absolute; width: 28%; height: 28%; border-radius: 50%; background: rgba(0, 0, 0, .25); pointer-events: none;
+}
+.sq.target.capture::after {
+  width: 92%; height: 92%; background: transparent; border: 6px solid rgba(0, 0, 0, .25);
+}
+.coord { position: absolute; font-size: calc(var(--size) / 40); font-weight: 700; pointer-events: none; opacity: .9; }
+.coord.rank { top: 3px; left: 4px; }
+.coord.file { bottom: 2px; right: 4px; }
+.piece {
+  font-size: calc(var(--size) / 9.2); line-height: 1; pointer-events: none; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif;
+}
+.piece.w { color: #fff; text-shadow: 0 0 2px #000, 0 0 2px #000, 0 0 3px #000, 0 1px 0 #000; }
+.piece.b { color: #111; text-shadow: 0 0 1px #fff; }
+.ghost { position: fixed; z-index: 50; pointer-events: none; transform: translate(-50%, -50%); }
+.ghost .piece { font-size: calc(var(--size) / 7); }
+.sq.dragging .piece { opacity: .3; }
+.player { display: flex; justify-content: space-between; align-items: center; height: 32px; padding: 0 4px; font-weight: 600; }
+.player.active .name::before { content: "● "; color: var(--accent); }
+.captured { font-size: 1.1rem; letter-spacing: -2px; opacity: .85; }
+.captured .adv { font-size: .8rem; margin-left: 6px; letter-spacing: 0; }
+.panel {
+  width: min(92vw, 300px); background: var(--panel); border-radius: 8px; padding: 14px;
+  display: flex; flex-direction: column; gap: 12px; max-height: calc(var(--size) + 64px);
+}
+.status { font-weight: 700; min-height: 1.4em; }
+.status.over { color: #ffcf5c; }
+.moves {
+  flex: 1; min-height: 120px; overflow-y: auto; margin: 0; padding: 8px; background: #23262c; border-radius: 6px;
+  list-style: none; font-variant-numeric: tabular-nums; align-content: start; display: grid; gap: 2px;
+}
+.moves li { display: grid; grid-template-columns: 2.5em 1fr 1fr; align-items: center; }
+.moves .num { color: #888; }
+.moves span.m { padding: 1px 6px; border-radius: 3px; }
+.moves span.m.cur { background: #3d5a3d; }
+.controls { display: flex; gap: 8px; flex-wrap: wrap; }
+button, select {
+  background: #3a3f48; color: var(--text); border: 1px solid #4a505b; border-radius: 6px; padding: 8px 12px; font: inherit; cursor: pointer;
+}
+button:hover:not(:disabled) { background: #4a505b; }
+button:disabled { opacity: .5; cursor: default; }
+button:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+fieldset { border: 1px solid #444; border-radius: 6px; display: grid; gap: 8px; }
+label { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.promo {
+  position: absolute; inset: 0; background: rgba(0, 0, 0, .6); display: flex; align-items: center; justify-content: center; gap: 10px; z-index: 10;
+}
+.promo[hidden] { display: none; }
+.promo button { width: calc(var(--size) / 6); height: calc(var(--size) / 6); background: var(--light); padding: 0; }
+.promo .piece { color: #111; text-shadow: none; font-size: calc(var(--size) / 8); }
+.promo .piece.w { color: #fff; text-shadow: 0 0 2px #000, 0 0 3px #000; }

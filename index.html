@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arc Chess</title>
+  <meta name="description" content="Play chess in your browser against the computer or a friend.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>♞</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header><h1>♞ Arc Chess</h1></header>
+    <section class="game">
+      <div class="board-wrap">
+        <div class="player top" id="player-top"><span class="name"></span><span class="captured"></span></div>
+        <div class="board-frame">
+          <div id="board" class="board" role="grid" aria-label="Chess board"></div>
+          <div id="promo" class="promo" hidden></div>
+        </div>
+        <div class="player bottom" id="player-bottom"><span class="name"></span><span class="captured"></span></div>
+      </div>
+      <aside class="panel">
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+        <ol id="moves" class="moves"></ol>
+        <div class="controls">
+          <button id="new">New game</button>
+          <button id="undo">Undo</button>
+          <button id="flip">Flip board</button>
+        </div>
+        <fieldset>
+          <legend>Settings</legend>
+          <label>Mode
+            <select id="mode">
+              <option value="cpu">vs Computer</option>
+              <option value="two">Two players</option>
+            </select>
+          </label>
+          <label>Play as
+            <select id="side">
+              <option value="w">White</option>
+              <option value="b">Black</option>
+            </select>
+          </label>
+          <label>Difficulty
+            <select id="level">
+              <option value="1">Beginner</option>
+              <option value="2" selected>Casual</option>
+              <option value="3">Club</option>
+              <option value="4">Strong</option>
+            </select>
+          </label>
+        </fieldset>
+      </aside>
+    </section>
+  </main>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
